@@ -56,10 +56,10 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           title: const Text('Pagos', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white)),
           backgroundColor: const Color(0xFF22242A),
           elevation: 0,
-          iconTheme: const IconThemeData(color: Colors.tealAccent),
+          iconTheme: const IconThemeData(color: Color(0xFF3A3F47)),
           bottom: const TabBar(
-            indicatorColor: Colors.tealAccent,
-            labelColor: Colors.tealAccent,
+            indicatorColor: Color(0xFF3A3F47),
+            labelColor: Color(0xFF3A3F47),
             unselectedLabelColor: Colors.white38,
             tabs: [
               Tab(icon: Icon(Icons.payment), text: 'Pagos realizados'),
@@ -78,7 +78,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                   future: _paymentsFuture,
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(child: CircularProgressIndicator(color: Colors.tealAccent));
+                      return const Center(child: CircularProgressIndicator(color: Color(0xFF3A3F47)));
                     } else if (snapshot.hasError) {
                       return Center(child: Text('Error: ${snapshot.error}', style: const TextStyle(color: Colors.redAccent)));
                     } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -105,7 +105,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                               children: [
                                 Row(
                                   children: [ 
-                                    Text(formattedAmount, style: const TextStyle(color: Colors.tealAccent, fontWeight: FontWeight.w600, fontSize: 16)),
+                                    Text(formattedAmount, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 22)),
                                     const Spacer(),
                                     const Icon(Icons.calendar_today, color: Colors.white70, size: 16),
                                     const SizedBox(width: 4),
@@ -120,7 +120,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                                         future: ApiService.fetchStudentPhotoBytes(student['id'], student['photo']),
                                         builder: (context, snapshot) {
                                           if (snapshot.connectionState == ConnectionState.waiting) {
-                                            return const CircleAvatar(radius: 24, backgroundColor: Color(0xFF23252B), child: CircularProgressIndicator(strokeWidth: 2, color: Colors.tealAccent));
+                                            return const CircleAvatar(radius: 24, backgroundColor: Color(0xFF23252B), child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF3A3F47)));
                                           }
                                           if (snapshot.hasData && snapshot.data != null) {
                                             return CircleAvatar(radius: 24, backgroundImage: MemoryImage(snapshot.data!), backgroundColor: const Color(0xFF23252B));
@@ -140,14 +140,14 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                                   ],
                                 ),
                                 const SizedBox(height: 10),
-                                Divider(color: Colors.tealAccent.withOpacity(0.3), thickness: 1),
+                                Divider(color: Color(0xFF3A3F47).withOpacity(0.3), thickness: 1),
                                 const SizedBox(height: 8),
                                 Align(
                                   alignment: Alignment.centerRight,
                                   child: TextButton.icon(
                                     style: TextButton.styleFrom(
                                       backgroundColor: const Color(0xFF22242A).withOpacity(0.1),
-                                      foregroundColor: Colors.tealAccent,
+                                      foregroundColor: Color(0xFF3A3F47),
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                                     ),
                                     icon: const Icon(Icons.receipt_long, size: 18),
@@ -170,7 +170,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                                             }),
                                             builder: (context, snapshot) {
                                               if (snapshot.connectionState == ConnectionState.waiting) {
-                                                return const Center(child: CircularProgressIndicator(color: Colors.tealAccent));
+                                                return const Center(child: CircularProgressIndicator(color: Color(0xFF3A3F47)));
                                               }
                                               if (snapshot.hasError) {
                                                 return Padding(
@@ -207,7 +207,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             final tabIndex = DefaultTabController.of(context).index;
             if (tabIndex == 0) {
               return FloatingActionButton.extended(
-                backgroundColor: Colors.teal.shade700,
+                backgroundColor: Color(0xFF3A3F47),
                 foregroundColor: Colors.white,
                 icon: const Icon(Icons.add),
                 label: const Text('Registrar nuevo pago'),
@@ -328,7 +328,7 @@ class CargosModal extends StatelessWidget {
                         Text('Fecha de  cargso: $fechaCargo', style: const TextStyle(color: Colors.white38)),
                     ],
                   ),
-                  trailing: Text(NumberFormat.currency(locale: 'es_MX', symbol: '\$').format(monto), style: const TextStyle(color: Colors.tealAccent, fontWeight: FontWeight.bold)),
+                  trailing: Text(NumberFormat.currency(locale: 'es_MX', symbol: '\$').format(monto), style: const TextStyle(color: Color(0xFF3A3F47), fontWeight: FontWeight.bold)),
                 ),
               );
             }).toList(),

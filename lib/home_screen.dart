@@ -66,27 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: _options.map((option) {
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, option.route);
-                      },
-                      child: Container(
-                          decoration: Neumorphism.neumorphicBox(borderRadius: 8.0),
-                        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
-                        child: Column(
-                          children: [
-                            Icon(option.icon, color: Neumorphism.accentYouth, size: 32),
-                            const SizedBox(height: 8),
-                            Text(option.label, style: Neumorphism.neumorphicText()),
-                          ],
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
+           
               ],
             ),
           ),
